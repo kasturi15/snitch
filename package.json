@@ -1,0 +1,63 @@
+{
+  "name": "snitch",
+  "displayName": "Snitch",
+  "description": "Speaks aloud when you save a file that has errors or warnings.",
+  "version": "1.0.0",
+  "publisher": "kasturi-sharma",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kasturi-sharma/snitch"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["errors", "warnings", "linter", "tts", "text-to-speech", "fun", "roast", "snitch"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Snitch",
+      "properties": {
+        "snitch.message": {
+          "type": "string",
+          "default": "",
+          "description": "Custom message to speak on errors. Leave empty to use roast mode (random messages)."
+        },
+        "snitch.roastMode": {
+          "type": "boolean",
+          "default": true,
+          "description": "When no custom message is set, pick a random roast from the built-in list."
+        },
+        "snitch.messages": {
+          "type": "object",
+          "default": {},
+          "description": "Map diagnostic sources (e.g. \"ts\", \"eslint\") or severities (\"error\", \"warning\") to custom messages. A source key takes precedence over a severity key. Example: { \"ts\": \"TypeScript is judging you.\", \"eslint\": \"Linter caught you!\", \"warning\": \"Close, but not quite.\" }"
+        },
+        "snitch.repeatMode": {
+          "type": "string",
+          "enum": ["once", "perSource", "scaled"],
+          "enumDescriptions": [
+            "Say the message a single time regardless of how many errors there are.",
+            "Say the message once per diagnostic source (e.g. once for ts, once for eslint).",
+            "Repeat the message based on error count (up to 5×) so more errors = more noise."
+          ],
+          "default": "scaled",
+          "description": "Controls how many times the message is spoken when there are multiple errors."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npx @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.24.0",
+    "typescript": "^5.3.0"
+  }
+}
