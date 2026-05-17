@@ -6,8 +6,9 @@
   "publisher": "kasturi-sharma",
   "repository": {
     "type": "git",
-    "url": "https://github.com/kasturi-sharma/snitch"
+    "url": "https://github.com/kasturi15/snitch"
   },
+  "icon": "icon.png",
   "license": "MIT",
   "engines": {
     "vscode": "^1.85.0"
